@@ -1,0 +1,4 @@
+# NumPy is used by the in-house feature extraction and audio DSP prototypes.
+# This is a development dependency list, not the final product dependency list.
+numpy==1.26.4
+faster-whisper==1.2.1

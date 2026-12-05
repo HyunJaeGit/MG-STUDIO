@@ -1,0 +1,42 @@
+# Godot cache and local editor state
+/.godot/
+/.import/
+
+# Python caches and machine-local environments
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.venv/
+/venv/
+/runtime/
+
+# Downloaded models, source corpora and legacy experiments
+/models/*
+!/models/.gdignore
+!/models/README.md
+!/models/VOICE_MODEL_LICENSE.txt
+/vendor/*
+!/vendor/.gdignore
+/local_archive/
+
+# Local captures, recordings and temporary files
+/recordings/
+/probe_*.wav
+/probe_*.wav.import
+*.log
+*.tmp
+
+# Local export output and credentials
+/build/
+/dist/
+/exports/
+*.translation.tmp
+export_credentials.cfg
+.env
+.env.*
+!.env.example
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
