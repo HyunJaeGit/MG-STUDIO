@@ -174,8 +174,9 @@ Windows PC에서 한국어 음성을 텍스트로 바꾸고, 녹음 음색을 �
 - Windows 프로토타입은 샘플 등록을 없애기 위해 로컬 캐시의 faster-whisper base를 시험 경로로 쓴다. 캐시에 모델이 없으면 다운로드하지 않는다.
 - 이 모델과 구현은 자체 개발 결과가 아니며 최종 제품 채택도 아니다. 자체 ASR 데이터·모델 조사 및 라이선스 게이트를 별도로 유지한다.
 
-- 직접 작성한 음성 DSP는 배열 수치 연산에 NumPy를 사용한다. NumPy 주 라이선스는 BSD-3-Clause지만 PyPI Windows wheel에는 여러 라이선스의 bundled library/runtime 고지가 들어 있다. 현재 체험판 개발 환경에만 쓰고, 최종 배포 전 전체 고지 검토 또는 대체가 필요하다.
-- 개발 PC 의존성 점검에서 Tokenizers가 Apache-2.0으로 확인됐다. MIT/CC0만 허용하는 배포 조합에는 그대로 넣지 않는다. 임시 프로토타입으로만 사용하며 대체/제외를 제품화 게이트에서 결정한다.
+- 직접 작성한 음성 DSP는 배열 수치 연산에 NumPy를 사용한다. BSD-3-Clause 자체는 상업 이용을 허용하지만, Python wheel의 OpenBLAS 등 번들 바이너리는 각각의 고지를 포함해야 한다.
+- faster-whisper 및 전사기 의존성(CTranslate2, Tokenizers 등)은 MIT·Apache-2.0 등 개별 조건에 따라 상업 이용할 수 있다. 상업 이용 허용 여부와 고지 의무를 구분하고 배포물에 해당 라이선스·저작권·NOTICE를 보존한다. MIT/CC0만을 필수 조건으로 두지 않는다.
+- PyAV 19.0.2는 개발 worker에서 사용한다. Python 바인딩의 BSD 조건과 별도로 휠에 포함된 FFmpeg·코덱 바이너리의 정확한 재배포 조건을 확인하기 전에는 최종 배포물에 포함하지 않는다.
 - 라이선스 원문/모델 정보: [faster-whisper MIT](https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE), [CTranslate2 MIT](https://github.com/OpenNMT/CTranslate2/blob/master/LICENSE), [Systran faster-whisper-base MIT 모델 카드](https://huggingface.co/Systran/faster-whisper-base), [Tokenizers Apache-2.0](https://github.com/huggingface/tokenizers/blob/main/LICENSE).
 - 이전 기준선 의존성은 기존 개발 가상환경에 남아 있을 수 있지만 새 앱 기능의 의존성으로 포함하지 않는다.
 - 사용자가 실제로 테스트하고 인식 결과를 검토할 수 있도록 통합하되, 정확도와 여성 음성 편향을 검증 없이 보장하지 않는다.
@@ -191,8 +192,8 @@ Windows PC에서 한국어 음성을 텍스트로 바꾸고, 녹음 음색을 �
 
 ## 5. 라이선스·비용 원칙
 
-- 기본 우선순위는 자체 작성, 무료, 로컬 실행이다. 최종 제품에 MIT/Apache 등 제3자 구현·모델을 반드시 넣는다고 전제하지 않는다. 과거 비교용 엔진/가중치는 제품 의존성이나 자체 기술로 오인하지 않게 격리한다.
-- NumPy(BSD-3-Clause)와 Python 런타임의 라이선스·재배포 조건은 제품화 전 별도 확인한다.
+- 기본 우선순위는 자체 작성, 무료, 로컬 실행이다. MIT, Apache-2.0, BSD-3-Clause처럼 상업 이용을 허용하는 라이선스 구성요소는 각 고지 조건을 이행할 때 채택할 수 있다. 자체 개발 목표와 임시 비교 구현을 혼동하지 않도록 구분한다.
+- Python 런타임, NumPy의 번들 라이브러리, PyAV/FFmpeg 바이너리 및 모델의 라이선스·재배포 조건은 최종 패키지 구성 기준으로 별도 확인한다.
 - Godot 엔진은 MIT 조건의 저작권·라이선스 고지를 배포물에 포함한다.
 - Common Voice 한국어 자료는 공식 카탈로그의 CC0 표시와 배포 조건을 다시 확인한 뒤 연구용으로 취급한다. CC0 전체 용량은 화자별 유효 시간이나 학습 충분성을 뜻하지 않는다.
 - 음성 데이터에 동의 범위, 화자 메타데이터, 재배포 조건이 불명확하면 학습·배포에 쓰지 않는다. Windows SAPI 음성팩·출처가 불명확한 음성은 제품 모델/에셋에서 제외한다.
